@@ -3,7 +3,7 @@
 import Navbar from '../components/Navbar';
 import ProjectCard from '../components/ProjectCard';
 import SectionTitle from '../components/SectionTitle';
-import { Mail, CheckCircle2, Code2, Wrench } from 'lucide-react';
+import { Mail, Circle, CheckCircle2, Code2, Wrench } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -27,18 +27,26 @@ export default function Home() {
             </div>
 
             <h1 className="text-4xl font-black tracking-tighter text-white mb-4">
-              Your Name
+              Jin Maekawa
             </h1>
             <p className="text-lg text-sky-400 font-bold mb-6">
-              Student Engineer
+              大阪公立大学 工学部 情報工学科 3年生
             </p>
             <p className="text-gray-400 leading-relaxed mb-8 max-w-sm">
-              大阪を拠点に活動しています。Next.jsとTypeScriptを用いて、シンプルで使いやすいWebサイトを作るのが好きです。
+              知識0から色々なことに挑戦する大学生です！<br />
+              大阪公立大学の大学祭「白鷺祭」の企画部長として、企画立案などに携わり、引退後は自身のポートフォリオサイトの作成など、様々なことに挑戦しています。
+
             </p>
 
-            <div className="flex gap-4">
-              <a href="mailto:your-email@example.com" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-sky-400 transition-colors text-white">
-                <Mail size={20} />
+            <div className="flex flex-col gap-4">
+              <a 
+                href="mailto:sf24968m@st.omu.ac.jp" 
+                className="flex items-center gap-3 w-fit px-4 py-2 bg-white/5 border border-white/10 rounded-full hover:border-sky-400 transition-all text-white group"
+              >
+                <Mail size={18} className="group-hover:text-sky-400 transition-colors" />
+                <span className="text-sm font-medium text-gray-400 group-hover:text-white transition-colors">
+                  sf24968m@st.omu.ac.jp
+                </span>
               </a>
             </div>
           </section>
@@ -48,28 +56,28 @@ export default function Home() {
             <div className="space-y-32">
               
               {/* 1. 取得資格 */}
-              <div id="qualifications">
+              <div id="qualifications" className="scroll-mt-48">
                 <SectionTitle title="Qualifications" subtitle="取得資格" />
                 <ul className="space-y-4">
                   <li className="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-xl hover:border-sky-400/50 transition-colors">
-                    <CheckCircle2 className="text-sky-400" size={20} />
+                    <Circle className="text-gray-600" size={20} />
                     <div>
                       <p className="text-white font-bold">基本情報技術者試験</p>
-                      <p className="text-xs text-gray-500 uppercase tracking-widest">Passed in 2025</p>
+                      <p className="text-xs text-gray-500 uppercase tracking-widest">I will pass in the future.</p>
                     </div>
                   </li>
                   <li className="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-xl hover:border-sky-400/50 transition-colors">
                     <CheckCircle2 className="text-sky-400" size={20} />
                     <div>
-                      <p className="text-white font-bold">ITパスポート</p>
-                      <p className="text-xs text-gray-500 uppercase tracking-widest">Passed in 2024</p>
+                      <p className="text-white font-bold">応用情報技術者試験</p>
+                      <p className="text-xs text-gray-500 uppercase tracking-widest">I will pass in the future.</p>
                     </div>
                   </li>
                 </ul>
               </div>
 
               {/* 2. 言語・ツール */}
-              <div id="skills">
+              <div id="skills" className="scroll-mt-48">
                 <SectionTitle title="Languages & Tools" subtitle="言語・ツール" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
@@ -78,7 +86,10 @@ export default function Home() {
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {["TypeScript", "JavaScript", "Python", "Java", "C"].map((skill) => (
-                        <span key={skill} className="px-3 py-1 bg-gray-900 border border-white/10 rounded-md text-sm text-gray-400">
+                        <span 
+                          key={skill} 
+                          className="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-400 hover:border-sky-400/50 hover:text-sky-400 hover:bg-sky-400/5 transition-all cursor-default"
+                        >
                           {skill}
                         </span>
                       ))}
@@ -90,7 +101,10 @@ export default function Home() {
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {["Next.js", "React", "Tailwind CSS", "Git", "VS Code"].map((tool) => (
-                        <span key={tool} className="px-3 py-1 bg-gray-900 border border-white/10 rounded-md text-sm text-gray-400">
+                        <span 
+                          key={tool} 
+                          className="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-400 hover:border-sky-400/50 hover:text-sky-400 hover:bg-sky-400/5 transition-all cursor-default"
+                        >
                           {tool}
                         </span>
                       ))}
@@ -100,7 +114,7 @@ export default function Home() {
               </div>
 
               {/* 3. Projects */}
-              <div id="projects">
+              <div id="projects" className="scroll-mt-38">
                 <SectionTitle title="Selected Projects" subtitle="プロジェクト" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <ProjectCard 
@@ -109,15 +123,15 @@ export default function Home() {
                     tags={["Next.js", "TypeScript", "Tailwind CSS"]}
                   />
                   <ProjectCard 
-                    title="Dragon Quest Tool" 
-                    description="ドラクエXの調理職人向けの計算ツール。Pythonでロジックを組んでいます。"
+                    title="Dragon Quest X Tool" 
+                    description="ドラクエXの職人練習ツール。これで誰でも億プレイヤーに。（製作予定）"
                     tags={["Python", "React"]}
                   />
                 </div>
               </div>
 
               <footer className="mt-32 pt-12 border-t border-white/5 text-xs text-gray-600 tracking-widest uppercase">
-                &copy; {new Date().getFullYear()} Your Name. Built with Next.js.
+                &copy; {new Date().getFullYear()} Jin Maekawa. Built with Next.js.
               </footer>
             </div>
           </section>
