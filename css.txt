@@ -1,0 +1,104 @@
+/* ===== 1. CSS変数：色やフォントに名前を付けて、まとめて管理する ===== */
+:root {
+  --color-night: #1B2340;     /* 夜空（左カラム） */
+  --color-bg: #F0F8FF;        /* 背景（右カラム） */
+  --color-gold: #E8B04A;      /* アクセントの金 */
+  --color-gold-text: #8A5F0F; /* 明るい背景の上で使う金の文字 */
+  --color-text: #2B2B3A;      /* 基本の文字 */
+  --color-text-sub: #5A6273;  /* 補足の文字 */
+  --color-card: #FFFFFF;      /* カードの背景 */
+  --color-border: #D6E4F2;    /* カードの枠線 */
+
+  --font-heading: "Zen Maru Gothic", sans-serif; /* 見出し用 */
+  --font-body: "Noto Sans JP", sans-serif;       /* 本文用 */
+
+  --radius: 16px; /* 角の丸み */
+}
+
+/* ===== 2. リセット：ブラウザが勝手に付ける余白などを消す ===== */
+/* 幅の計算に余白と枠線を含める（レイアウトが崩れにくくなる） */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+/* 箇条書きの「・」と左の余白を消す */
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* 画像が親からはみ出さないようにする */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===== 3. ページ全体 ===== */
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.8;
+
+  /* Grid で2カラムにする：左は360px固定、右は残り全部（1fr） */
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 100vh; /* 画面の高さ以上にする */
+}
+
+/* 見出しは丸ゴシックにする */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+/* ===== 4. 左カラム（プロフィール） ===== */
+.profile {
+  /* 右をスクロールしても、左は画面に貼り付いたままにする */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  background-color: var(--color-night);
+  color: #DDE3F0;
+}
+
+/* 星座のキャンバスを、左カラムいっぱいに広げて背景にする */
+#stars {
+  position: absolute;
+  inset: 0; /* 上下左右0 = 親いっぱい */
+  width: 100%;
+  height: 100%;
+}
+
+/* 中身をキャンバスより手前に表示し、縦に並べる */
+.profile-inner {
+  position: relative;
+  height: 100%;
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 連絡先リンクを一番下に押し下げる */
+.profile-links {
+  margin-top: auto;
+}
+
+/* ===== 5. 右カラム（メイン） ===== */
+.content {
+  padding: 56px 48px;
+}

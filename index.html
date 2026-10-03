@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- 文字化けを防ぐ設定 -->
+    <meta charset="UTF-8">
+    <!-- スマホで正しい幅で表示するための設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ブラウザのタブに表示される名前 -->
+    <title>Jin Maekawa | Portfolio</title>
+    <!-- 検索結果などに表示される説明文 -->
+    <meta name="description" content="前川仁のポートフォリオ。">
+
+    <!-- Google Fontsの読み込み（見出し用と本文用） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+
+    <!-- 自分で各CSSの読み込み -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- ===== 左カラム：プロフィール ===== -->
+    <!-- aside = 本筋の横にある補足的な欄 -->
+    <aside class="profile">
+        <!-- 星座を描くキャンバス。今は空でOK -->
+        <canvas id="stars"></canvas>
+
+        <div class="profile-inner">
+            <!-- alt = 画像が表示されないときや読み上げソフト用の説明 -->
+            <img class="profile-icon" src="images/icon.png" alt="NAMEのアイコン">
+
+            <!-- h1 = ページで一番大事な見出し。1ページに1つだけ -->
+            <h1 class="profile-name">JIN MAEKAWA</h1>
+            <p class="profile-belong">情報工学 B3</p>
+
+            <p class="profile-text">
+                自己紹介文がここに入ります。
+            </p>
+
+            <!-- 資格の小見出しと一覧 -->
+            <h2 class="profile-heading">資格</h2>
+            <ul class="profile-list">
+                <li>基本情報技術者(FE)（2026年8月取得）</li>
+            </ul>
+
+            <!-- 連絡先。nav = 他のページへのリンクのまとまり -->
+            <nav class="profile-links" aria-label="連絡先">
+                <ul>
+                    <!-- mailto: を付けるとクリックでメールアプリが開く -->
+                    <li><a href="mailto:sf24968m@st.omu.ac.jp">Mail</a></li>
+                    <!-- target="_blank" = 新しいタブで開く。relはその際の安全対策 -->
+                    <li><a href="https://github.com/nietaiyo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- ===== 右カラム：メインの内容 ===== -->
+    <!-- main = ページの主な内容。1ページに1つだけ -->
+    <main class="content">
+
+        <!-- section = 見出しを持つひとまとまり。idはページ内リンクで使える -->
+        <section id="works" class="section">
+            <h2 class="section-title">works</h2>
+
+            <!-- article = それ単体で完結する内容。作品カード1枚 -->
+            <article class="work-card work-card--featured">
+                <img class="work-image" src="images/albus.png" alt="Albus公式HPのスクリーンショット">
+                <div class="work-body">
+                    <span class="work-label">Featured</span>
+                    <h3 class="work-title">Albus公式HP</h3>
+                    <p class="work-tech">Next.js</p>
+                    <p class="work-text">
+                        大学祭を技術で支える学生チーム「Albus」の公式サイトです。
+                    </p>
+                    <a class="work-link" href="https://albus-tech.org" target="_blank" rel="noopener noreferrer">サイトを見る</a>
+                </div>
+            </article>
+
+            <!-- TODO 1: 「このポートフォリオ」の作品カードを、上のarticleを真似して自分で書く -->
+            <!-- (Featuredのラベルとリンクは無しでOK) -->
+            <article class="work-card">
+                <img class="work-image" src="images/portfolio.png" alt="ポートフォリオサイト">
+                <div class="work-body">
+                    <h3 class="work-title">portfolio</h3>
+                    <p class="work-tech">HTML / CSS</p>
+                    <p class="work-text">
+                        僕のポートフォリオサイトです。
+                    </p>
+                </div>
+            </article>
+
+        </section>
+
+        <section id="experience" class="section">
+            <h2 class="section-title">experience</h2>
+            <ul class="experience-list">
+                <li class="experience-item">
+                    <h3 class="experience-title">大学祭実行委員会 企画部長</h3>
+                    <p class="experience-text">部員約50人の企画部をまとめ、大学祭の企画を運営。</p>
+                </li>
+
+                <!-- TODO 2:Albusでの活動を、上のliを真似して自分で書く -->
+                <li class="experience-item">
+                    <h3 class="experience-title">Albus HP作成</h3>
+                    <p class="experience-text">大学祭を技術で支える学生チーム「Albus」のエンジニア（2026年~）。</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">skills</h2>
+            <ul class="skill-list">
+                <li class="skill">HTML</li>
+                <li class="skill">CSS</li>
+
+                <!-- TODO 3:残りのスキル（JavaScript、Next.js など）を自分で追加する -->
+                <li class="skill">JavaScript</li>
+                <li class="skill">Next.js</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- 星座の動きを書くJavaScript。defer = HTMLを読み終えてから実行 -->
+    <script src="script.js" defer></script>
+</body>
+</html>
