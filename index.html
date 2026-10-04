@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
 
-    <!-- 自分で各CSSの読み込み -->
+    <!-- 自分で書くCSSの読み込み -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,29 +28,49 @@
 
         <div class="profile-inner">
             <!-- alt = 画像が表示されないときや読み上げソフト用の説明 -->
-            <img class="profile-icon" src="images/icon.png" alt="NAMEのアイコン">
+            <img class="profile-icon" src="images/icon.jpg" alt="アイコン">
 
             <!-- h1 = ページで一番大事な見出し。1ページに1つだけ -->
             <h1 class="profile-name">JIN MAEKAWA</h1>
             <p class="profile-belong">情報工学 B3</p>
 
             <p class="profile-text">
-                自己紹介文がここに入ります。
+                大阪公立大学 工学部 情報工学科 ３年生です。<br>
+                白鷺祭実行委員会では企画部長として、約50人の部員とともに大学祭をつくってきました。今はその経験を活かし、大学祭を技術で支える学生開発チーム「Albus」で、Webサイトの開発を担当しています。人が集まり、楽しんでいる場をつくることが好きです。最近はAIに興味を持ち、技術でできることを広げようと学んでいます。アルバイトとして始めた動画編集が趣味です。
             </p>
 
             <!-- 資格の小見出しと一覧 -->
             <h2 class="profile-heading">資格</h2>
             <ul class="profile-list">
-                <li>基本情報技術者(FE)（2026年8月取得）</li>
+                <li class="profile-item">
+                    <time class="date" datetime="2026-08">2026.08</time>
+                    <span>基本情報技術者（FE）</span>
+                </li>
+                <!-- 資格が増えたら、liを同じ形で追加 -->
             </ul>
 
             <!-- 連絡先。nav = 他のページへのリンクのまとまり -->
             <nav class="profile-links" aria-label="連絡先">
                 <ul>
-                    <!-- mailto: を付けるとクリックでメールアプリが開く -->
-                    <li><a href="mailto:sf24968m@st.omu.ac.jp">Mail</a></li>
-                    <!-- target="_blank" = 新しいタブで開く。relはその際の安全対策 -->
-                    <li><a href="https://github.com/nietaiyo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li>
+                        <a href="mailto:sf24968m@st.omu.ac.jp">
+                        <!-- メールのアイコン。aria-hidden = 読み上げソフトには無視させる（文字で伝わるので） -->
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+                                <path d="M3 7l9 6l9 -6" />
+                            </svg>
+                        Mail
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/nietaiyo" target="_blank" rel="noopener noreferrer">
+                        <!-- GitHubのアイコン -->
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+                            </svg>
+                        GitHub
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -97,13 +117,19 @@
             <h2 class="section-title">experience</h2>
             <ul class="experience-list">
                 <li class="experience-item">
-                    <h3 class="experience-title">大学祭実行委員会 企画部長</h3>
+                    <p class="date">
+                        <time datetime="2024-12">2024.12</time> - <time datetime="2025-11">2025.11</time>
+                    </p>
+                    <h3 class="experience-title">白鷺祭実行委員会 企画部長</h3>
                     <p class="experience-text">部員約50人の企画部をまとめ、大学祭の企画を運営。</p>
                 </li>
 
                 <!-- TODO 2:Albusでの活動を、上のliを真似して自分で書く -->
                 <li class="experience-item">
-                    <h3 class="experience-title">Albus HP作成</h3>
+                    <p class="date">
+                        <time datetime="2026-02">2026.02</time> - 現在
+                    </p>
+                    <h3 class="experience-title">学生開発チーム「Albus」</h3>
                     <p class="experience-text">大学祭を技術で支える学生チーム「Albus」のエンジニア（2026年~）。</p>
                 </li>
             </ul>
