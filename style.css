@@ -294,6 +294,15 @@ h3 {
     position: relative; /* 点の位置の基準 */
 }
 
+.experience-title {
+    font-size: 18px;
+}
+
+.experience-text {
+    font-size: 15px;
+    color: var(--color-text-sub);
+}
+
 /* 各項目の左に、縦線の上に乗る金色の点を置く */
 .experience-item::before {
     content: "";
