@@ -126,4 +126,11 @@ function draw() {
     requestAnimationFrame(draw);
 }
 
+// 「アニメーションを減らす」設定の人には、動かさずに1回だけ描く
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (reduceMotion) {
+    stars.forEach((star) => { star.vx = 0; star.vy = 0; });
+}
+
 draw();
