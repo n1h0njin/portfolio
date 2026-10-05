@@ -1,0 +1,60 @@
+// ===== 1. 準備 =====
+
+// HTMLの中から、キャンバスと左カラムを探してくる
+const canvas = document.getElementById("stars");
+const profile = document.querySelector(".profile");
+
+// キャンバスに2Dで絵を描くための道具（ペンのようなもの）
+const ctx = canvas.getContext("2d");
+
+// キャンバスの幅と高さを入れておく変数
+let width = 0;
+let height = 0;
+
+// キャンバスの大きさを、左カラムの大きさに合わせる関数
+function resize() {
+  // 高解像度の画面（スマホやMacなど）でも、ぼやけずに描くための倍率
+  const dpr = window.devicePixelRatio || 1;
+
+  width = profile.clientWidth;
+  height = profile.clientHeight;
+
+  // 実際に描く画素数は倍率をかけて増やし、座標は元のサイズのまま扱えるようにする
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resize(); // 最初に1回実行
+window.addEventListener("resize", resize); // 画面のサイズが変わったら、もう一度実行
+
+
+// ===== 2. 星を作る =====
+
+const STAR_COUNT = 60; // 星の数
+const stars = [];      // 星を入れておく配列
+
+for (let i = 0; i < STAR_COUNT; i++) {
+  stars.push({
+    x: Math.random() * width,  // 横の位置（0〜幅のどこか）
+    y: Math.random() * height, // 縦の位置（0〜高さのどこか）
+    r: Math.random() * 1.2 + 0.6, // 半径（0.6〜1.8のどこか）
+  });
+}
+
+
+// ===== 3. 星を描く =====
+
+function draw() {
+  // 前に描いたものを全部消す
+  ctx.clearRect(0, 0, width, height);
+
+  for (const star of stars) {
+    ctx.beginPath();                                     // 新しく描き始める
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);     // 円の形を作る
+    ctx.fillStyle = "rgba(255, 248, 239, 0.8)";          // 塗る色（少し透けた白）
+    ctx.fill();                                          // 塗る
+  }
+}
+
+draw();
