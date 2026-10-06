@@ -79,8 +79,6 @@ function draw() {
         if (star.x < 0 || star.x > width) star.vx *= -1;
         if (star.y < 0 || star.y > height) star.vy *= -1;
 
-        ctx.beginPath();
-
         ctx.beginPath(); // 新しく描き始める
         ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2); // 円の形を作る
         ctx.fillStyle = "rgba(255, 248, 239, 0.8)"; // 塗る色（少し透けた白）
